@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-02T00:02:26.345Z",
+  "lastUpdated": "2026-12-02T01:02:26.191Z",
   "blockHeights": [
     {
       "date": "2025-05-20",
@@ -2216,6 +2216,10 @@
     {
       "date": "2026-12-01",
       "endHeight": 2053960
+    },
+    {
+      "date": "2026-12-02",
+      "endHeight": 2053985
     }
   ],
   "volumeData": {
@@ -5749,6 +5753,12 @@
         "startHeight": 2053296,
         "endHeight": 2053960,
         "volume": 0
+      },
+      {
+        "date": "2026-12-02",
+        "startHeight": 2053960,
+        "endHeight": 2053985,
+        "volume": 0
       }
     ],
     "AO": [
@@ -9281,6 +9291,12 @@
         "startHeight": 2053296,
         "endHeight": 2053960,
         "volume": 0
+      },
+      {
+        "date": "2026-12-02",
+        "startHeight": 2053960,
+        "endHeight": 2053985,
+        "volume": 0
       }
     ],
     "wUSDC": [
@@ -12812,6 +12828,12 @@
         "date": "2026-12-01",
         "startHeight": 2053296,
         "endHeight": 2053960,
+        "volume": 0
+      },
+      {
+        "date": "2026-12-02",
+        "startHeight": 2053960,
+        "endHeight": 2053985,
         "volume": 0
       }
     ]
