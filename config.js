@@ -2,29 +2,36 @@
  * Configuration constants for the Eye of AO dashboard
  */
 
-// Process colors for consistent chart styling
+// Opaque series colors with at least 3:1 contrast on light and dark chart cards.
 export const CHART_COLORS = {
     // Disabled DEX color placeholders:
     // permaswap: 'rgb(54, 162, 235)',
     // botega: 'rgb(255, 99, 132)',
-    llamaLand: 'rgb(255, 205, 86)',
+    llamaLand: 'rgb(180, 125, 14)',
     stargrid: 'rgb(131, 86, 255)',
     stargridRanked: 'rgb(45, 142, 142)',
-    stargridTotal: 'rgb(75, 48, 150)',
-    AOTransfer: 'rgb(47, 243, 8)',
-    AOVolume: 'rgb(47, 243, 8)',
+    stargridTotal: 'rgb(139, 92, 246)',
+    AOTransfer: 'rgb(22, 163, 74)',
+    AOVolume: 'rgb(22, 163, 74)',
     // Disabled stablecoin color placeholders:
     // wUSDCTransfer: 'rgb(19, 62, 252)',
     // wUSDCVolume: 'rgb(19, 62, 252)',
     // USDATransfer: 'rgb(51, 139, 0)',
-    bazarAADaily:'rgb(249, 110, 70)',
-    bazarSalesDaily: 'rgb(249, 110, 70)',
-    arweaveTxRedstone: 'rgb(255, 99, 132)',
-    arweaveTxArdrive: 'rgb(54, 162, 235)',
-    arweaveTxAo: 'rgb(47, 243, 8)',
-    arweaveTxArio: 'rgb(153, 102, 255)',
-    arweaveTxKyve: 'rgb(0, 128, 96)',
-    arweaveTxOther: 'rgb(255, 255, 255)'
+    bazarAADaily:'rgb(234, 88, 12)',
+    bazarSalesDaily: 'rgb(234, 88, 12)',
+    arweaveTxRedstone: 'rgb(239, 68, 100)',
+    arweaveTxArdrive: 'rgb(40, 137, 204)',
+    arweaveTxAo: 'rgb(22, 163, 74)',
+    arweaveTxArio: 'rgb(100, 116, 139)',
+    arweaveTxKyve: 'rgb(13, 148, 136)',
+    arweaveTxOther: 'rgb(139, 92, 246)'
+};
+
+// Preserve AO's original neon green on dark surfaces.
+export const DARK_CHART_COLORS = {
+    AOTransfer: 'rgb(47, 243, 8)',
+    AOVolume: 'rgb(47, 243, 8)',
+    arweaveTxAo: 'rgb(47, 243, 8)'
 };
 
 // Time range values in milliseconds
