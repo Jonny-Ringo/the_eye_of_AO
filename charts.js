@@ -1,7 +1,7 @@
 /**
  * Chart creation and management for the Eye of AO dashboard
  */
-import { CHART_COLORS, CHART_DEFAULTS, TIME_FORMAT, UTC_TIMESTAMP_PROCESSES } from './config.js';
+import { CHART_COLORS, DARK_CHART_COLORS, CHART_DEFAULTS, TIME_FORMAT, UTC_TIMESTAMP_PROCESSES } from './config.js';
 import { formatDate, formatDateUTCWithLocalTime, filterDataByTimeRange } from './utils.js';
 import { getProcessDisplayName } from './processes.js';
 import { setupTimeRangeButtons, toggleChartLoader, getChartTimeRange, toggleModalLoader, chartTimeRanges } from './ui.js';
@@ -14,13 +14,50 @@ export const charts = {};
 // Historical data for each chart
 export const historicalData = {};
 
+let chartThemeInitialized = false;
+
+function initializeChartTheme() {
+    if (chartThemeInitialized) return;
+
+    // Canvas colors do not inherit CSS. Apply the current theme to every chart,
+    // including fullscreen copies, before Chart.js resolves labels and axes.
+    Chart.register({
+        id: 'dashboardTheme',
+        beforeUpdate(chart) {
+            const styles = getComputedStyle(document.documentElement);
+            const textColor = styles.getPropertyValue('--text-secondary').trim();
+            const gridColor = styles.getPropertyValue('--border').trim();
+            const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            for (const dataset of chart.data.datasets) {
+                const color = (isDark && DARK_CHART_COLORS[dataset.colorKey]) || CHART_COLORS[dataset.colorKey];
+                if (!color) continue;
+                if (chart.config.type === 'bar') dataset.backgroundColor = color;
+                else dataset.borderColor = color;
+            }
+            chart.options.color = textColor;
+            chart.options.plugins.legend.labels.color = textColor;
+            for (const scale of Object.values(chart.options.scales)) {
+                scale.ticks.color = textColor;
+                scale.title.color = textColor;
+                scale.grid.color = gridColor;
+                scale.grid.borderColor = gridColor;
+            }
+        }
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        Object.values(Chart.instances).forEach(chart => chart.update('none'));
+    });
+    chartThemeInitialized = true;
+}
+
 /**
  * Returns the color for a specific process
  * @param {string} processName - The process name
  * @returns {string} Color value in rgb/rgba format
  */
 export function getProcessColor(processName) {
-    return CHART_COLORS[processName] || 'rgb(0, 0, 0)';
+    return CHART_COLORS[processName] || 'rgb(100, 116, 139)';
 }
 
 /**
@@ -180,6 +217,7 @@ function createStandardChart(processName) {
             labels: [],
             datasets: [{
                 label: getProcessDisplayName(processName),
+                colorKey: processName,
                 data: [],
                 borderColor: getProcessColor(processName),
                 tension: CHART_DEFAULTS.tension,
@@ -366,6 +404,7 @@ function createArweaveTransactionsChart() {
                 },
                 {
                     label: 'AO Messages',
+                    colorKey: 'arweaveTxAo',
                     data: [],
                     backgroundColor: CHART_COLORS.arweaveTxAo,
                     stack: 'stack0'
@@ -568,6 +607,8 @@ export async function updateStargridMatchesChart(processName, preFilteredData = 
  * Initialize all charts based on process definitions
  */
 export function initializeCharts() {
+    initializeChartTheme();
+
     // Clear any existing chart instances to prevent memory leaks
     Object.keys(charts).forEach(chartId => {
         if (charts[chartId]) {
